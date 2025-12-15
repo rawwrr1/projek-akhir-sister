@@ -1,0 +1,31 @@
+# docker-compose.yaml
+version: '3.8'
+
+services:
+  backend1:
+    build:
+      context: ./backend-api 
+    environment:
+      PORT: 3000
+      SERVER_ID: 'Backend Service 1 (3001)'
+    restart: always
+
+  backend2:
+    build:
+      context: ./backend-api
+    environment:
+      PORT: 3000
+      SERVER_ID: 'Backend Service 2 (3002)'
+    restart: always
+
+  nginx:
+    build:
+      context: ./nginx
+    container_name: nginx_load_balancer
+    # Expose port publik (yang diakses klien)
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend1
+      - backend2
+    restart: always
